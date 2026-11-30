@@ -224,8 +224,11 @@ function updateCompression() {
   $("cHubraum").textContent = fmt(vh, 1) + " cm³";
   $("cGeo").textContent = fmt((vh + vc) / vc, 1) + " : 1";
   $("cEff").textContent = aus > 0 && aus < s ? fmt((vhEff + vc) / vc, 1) + " : 1" : "–";
+  // Näherung: Abdrehen verkleinert den Brennraum um eine Zylinderscheibe mit Bohrungsdurchmesser
+  const vcNew = vc - (area * (num("cCut") || 0)) / 1000;
+  $("cCutRes").textContent = vcNew > 0 ? fmt((vh + vcNew) / vcNew, 1) + " : 1" : "zu viel!";
 }
-bindInputs(["cBohr", "cHub", "cBrenn", "cAus"], updateCompression);
+bindInputs(["cBohr", "cHub", "cBrenn", "cAus", "cCut"], updateCompression);
 
 function updateGearing() {
   const sek = num("gK") / num("gR");
@@ -271,6 +274,35 @@ const guides = [
     tools: "Gradscheibe, Zeiger (Draht), Messuhr mit Kerzengewinde-Halter, Taschenlampe",
     steps: ["Gradscheibe auf der Kurbelwelle befestigen, Zeiger am Gehäuse fixieren", "Messuhr ins Kerzengewinde, OT exakt suchen", "OT-Methode: 1 mm vor und nach OT Winkel ablesen, Mitte = genauer OT", "Gradscheibe auf 0° = OT ausrichten", "Zylinder: Auslassöffnung mit Lampe beobachten, Winkel bei Öffnungsbeginn ablesen", "Steuerzeit = 360° − 2 × Öffnungswinkel", "Ebenso für Überströmer und (bei Kolbensteuerung) Einlass", "Ergebnisse in den Steuerzeiten-Rechner übertragen und vergleichen"] },
 ];
+guides.push(
+  { id: "zuendzeitpunkt", title: "Zündzeitpunkt mit Stroboskop prüfen", level: "Fortgeschritten", time: "45 min",
+    tools: "Zündlichtpistole (Stroboskop), Kreide/weißer Lackstift, Drehzahlmesser",
+    steps: ["Zündungsdeckel bzw. Kontrollschraube am Lichtmaschinendeckel öffnen", "Markierung am Rotor (F = Fire) und Gehäusemarke mit weißer Farbe nachziehen", "Stroboskop-Zange auf das Zündkabel klemmen (Pfeil Richtung Kerze)", "Motor warm laufen lassen, Leerlauf auf Sollwert", "Mit Stroboskop auf die Marken leuchten: F-Marke muss an der Gehäusemarke stehen", "Gas geben: Marke muss bis zur Frühverstellungsmarke wandern (Zündverstellung prüfen)", "Abweichung? Grundplatte/Pickup lösen, verdrehen, festziehen, erneut prüfen"] },
+  { id: "quetschspalt", title: "Quetschspalt messen (2T)", level: "Fortgeschritten", time: "30 min",
+    tools: "Lötzinn 1,5 mm, Messschieber oder Bügelmessschraube, Drehmomentschlüssel",
+    steps: ["Zylinderkopf abnehmen, Kolben unter OT drehen", "Zwei Lötzinn-Stücke so biegen, dass sie über der Quetschkante liegen – in Kolbenbolzenrichtung", "Kopf aufsetzen und mit Solldrehmoment über Kreuz anziehen", "Motor langsam von Hand über OT drehen (nicht mehrfach!)", "Kopf abnehmen, Lötzinn an der dünnsten Stelle messen", "Mittelwert links/rechts mit Richtwert vergleichen", "Zu groß: Kopf abdrehen lassen oder dünnere Fußdichtung; zu klein: dickere Fußdichtung"] },
+  { id: "membran", title: "Membranblock prüfen (2T)", level: "Einsteiger", time: "30 min",
+    tools: "Schraubendreher, Fühlerlehre, Taschenlampe",
+    steps: ["Vergaser und Ansaugstutzen abbauen", "Membranblock ausbauen, Dichtung notieren", "Gegen das Licht halten: Membranplättchen müssen dicht anliegen", "Spalt mit Fühlerlehre prüfen – max. ca. 0,2 mm", "Plättchen auf Risse, ausgefranste Kanten und Wellen prüfen", "Hubbegrenzer-Höhe kontrollieren (lt. Handbuch)", "Mit neuer Dichtung einbauen"] },
+  { id: "sag", title: "Negativfederweg (Sag) einstellen", level: "Einsteiger", time: "45 min",
+    tools: "Maßband, Helfer, Hakenschlüssel für Federvorspannung",
+    steps: ["Motorrad aufbocken, Rad hängt frei – L1 messen (Achse bis Fixpunkt)", "Motorrad auf die Räder, leicht einfedern lassen und messen, dann leicht anheben und messen – Mittelwert = L2", "Fahrer in Fahrposition mit Ausrüstung aufsitzen lassen, L3 genauso messen", "Werte in den Sag-Rechner (Fahrwerk) eintragen", "Federvorspannung anpassen: mehr Vorspannung = weniger Sag", "Messung wiederholen bis der Zielwert passt", "Statischen Sag prüfen: zu wenig bei richtigem Fahrer-Sag → Feder zu weich"] },
+  { id: "gabeloel", title: "Gabelöl wechseln (konventionelle Gabel)", level: "Fortgeschritten", time: "2–3 h",
+    tools: "Montageständer, Steckschlüssel, Messbecher, Gabelöl, Lineal/Ölstandsspritze, Kabelbinder",
+    steps: ["Vorderrad entlasten, Gabelverschlussschrauben oben lösen (Federvorspannung beachten!)", "Gabelholm ausbauen, Verschlussschraube abschrauben, Feder herausziehen", "Altes Öl ausgießen, Holm mehrfach pumpen bis leer", "Neues Öl einfüllen, Dämpfer und Holm pumpen zum Entlüften", "Holm ganz einschieben, Ölstand von oben messen (Luftpolster lt. Handbuch)", "Feder und Distanzhülse einsetzen, Verschlussschraube montieren", "Holm einbauen, Klemmschrauben mit Drehmoment anziehen", "Zweiten Holm genauso – beide müssen identisch sein!"] },
+  { id: "synchronisieren", title: "Vergaser synchronisieren (Mehrzylinder)", level: "Fortgeschritten", time: "1 h",
+    tools: "Unterdruck-Synchrontester (Uhren oder Säulen), Ventilator, Schraubendreher",
+    steps: ["Ventilspiel und Zündung müssen vorher in Ordnung sein", "Tank abbauen und extern versorgen (Hilfstank)", "Unterdruckanschlüsse öffnen, Tester anschließen", "Motor warm laufen lassen, Ventilator gegen Überhitzung", "Leerlauf auf Sollwert, Vergaser 1 (Referenz) nicht verstellen", "Synchronschrauben zwischen den Vergasern drehen, bis alle Säulen gleich stehen", "Gas kurz aufziehen, zurückkommen lassen, erneut prüfen", "Anschlüsse wieder verschließen – Falschluft vermeiden!"] },
+  { id: "steuerkette", title: "Steuerkette wechseln (4T, Einzylinder)", level: "Profi", time: "3–5 h",
+    tools: "Werkstatthandbuch, Drehmomentschlüssel, Kettentrenn-/Nietwerkzeug (bei Endlos-Kette ggf. Kurbelgehäuse öffnen), Markierstift",
+    steps: ["Motor auf OT im Verdichtungstakt stellen – Marken an Kurbelwelle und Nockenwellenrad prüfen", "Ventildeckel ab, Steuerkettenspanner entspannen und ausbauen", "Nockenwellenrad lösen, Kette abnehmen (Kette in Position halten!)", "Neue Kette auflegen bzw. mit Nietschloss einsetzen", "Markierungen exakt ausrichten, Rad montieren", "Spanner einbauen, Motor 2× von Hand durchdrehen", "Steuerzeiten-Marken erneut prüfen – stimmt alles, Deckel montieren"] },
+  { id: "ventile-einschleifen", title: "Ventile einschleifen (4T)", level: "Profi", time: "2–4 h",
+    tools: "Ventilfederspanner, Einschleifpaste (grob/fein), Saugstab, Bremsenreiniger, Tuschierfarbe",
+    steps: ["Zylinderkopf ausbauen, Ventilfedern mit Spanner zusammendrücken, Keile entnehmen", "Ventile beschriften und in Reihenfolge ablegen", "Ventilsitz und -teller reinigen, Ventilschaft auf Verschleiß prüfen", "Etwas Einschleifpaste auf den Ventilteller-Sitz", "Ventil mit Saugstab hin und her drehen, öfter anheben und versetzen", "Bis eine gleichmäßige graue Ringfläche entsteht – erst grob, dann fein", "Paste restlos entfernen, Dichtheit mit Benzin im Brennraum prüfen", "Neue Ventilschaftdichtungen montieren, Ventile einbauen, Ventilspiel einstellen"] },
+  { id: "laderegler", title: "Ladesystem prüfen", level: "Einsteiger", time: "30 min",
+    tools: "Multimeter, ggf. Schaltplan",
+    steps: ["Batterie-Ruhespannung messen (siehe Elektrik)", "Motor starten, bei ca. 5000 U/min Spannung an der Batterie messen (13,5–14,7 V)", "Zu niedrig: Stecker Lichtmaschine–Regler abziehen, AC-Spannung Phase–Phase messen", "Stator-Widerstand Phase–Phase und Phase–Masse messen", "Stator ok, Ladespannung trotzdem falsch → Laderegler defekt", "Stecker auf verbrannte/korrodierte Kontakte prüfen (häufigster Fehler!)"] },
+);
 const doneState = store.get("mw-guides", {});
 function guideProgress(g) {
   const d = doneState[g.id] || [];
@@ -298,6 +330,7 @@ function renderGuides() {
       </summary>
       <div class="guide-body">
         <p class="tools"><strong>Werkzeug:</strong> ${g.tools}</p>
+        <p class="tools"><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(g.title + " Motorrad Anleitung")}" target="_blank" rel="noopener">▶ Videos zu diesem Thema suchen</a></p>
         ${g.steps.map((s, i) => `
           <label class="check ${doneState[g.id]?.[i] ? "done" : ""}">
             <input type="checkbox" data-g="${g.id}" data-i="${i}" ${doneState[g.id]?.[i] ? "checked" : ""}>
@@ -373,6 +406,14 @@ const quiz = [
   { q: "Größeres Ritzel vorne (Kettenrad gleich) bewirkt …", a: ["kürzere Übersetzung, mehr Beschleunigung", "längere Übersetzung, höhere Endgeschwindigkeit", "keine Änderung", "nur weniger Kettenverschleiß"], c: 1, e: "Mehr Zähne vorne → kleinere Sekundärübersetzung → länger übersetzt." },
   { q: "Bremsflüssigkeit sollte regelmäßig gewechselt werden, weil sie …", a: ["verdunstet", "Wasser aufnimmt und der Siedepunkt sinkt", "eindickt", "die Farbe ändert"], c: 1, e: "Glykolbasierte DOT-Flüssigkeit ist hygroskopisch – Wasser senkt den Siedepunkt, Gefahr von Dampfblasen." },
 ];
+quiz.push(
+  { q: "NGK B9ES im Vergleich zu B7ES ist …", a: ["heißer", "kälter", "gleich, nur längeres Gewinde", "für Zweitakter ungeeignet"], c: 1, e: "Bei NGK bedeutet eine höhere Zahl eine kältere Kerze." },
+  { q: "Du kürzt einen Resonanzauspuff. Was passiert?", a: ["Resonanz bei niedrigerer Drehzahl", "Resonanz bei höherer Drehzahl", "Nur lauter", "Mehr Drehmoment unten"], c: 1, e: "Kürzerer Weg → Welle kommt schneller zurück → passt zu höherer Drehzahl." },
+  { q: "Die Zugstufen-Dämpfung bremst …", a: ["das Einfedern", "das Ausfedern", "nur das Bremsnicken", "die Federvorspannung"], c: 1, e: "Zugstufe = Ausfedern (Rebound), Druckstufe = Einfedern (Compression)." },
+  { q: "Fahrer-Sag passt, aber ohne Fahrer federt das Heck kaum ein. Die Feder ist …", a: ["zu hart", "zu weich", "genau richtig", "falsch herum eingebaut"], c: 1, e: "Um den Fahrer-Sag zu erreichen, braucht eine zu weiche Feder viel Vorspannung – dann bleibt ohne Fahrer kaum statischer Sag." },
+  { q: "Ladespannung bei 5000 U/min beträgt 12,3 V. Was heißt das?", a: ["Alles in Ordnung", "Ladesystem lädt nicht", "Batterie überladen", "Zündspule defekt"], c: 1, e: "Sollwert 13,5–14,7 V. Darunter lädt das System nicht – Stator, Regler oder Stecker prüfen." },
+  { q: "Warum kein Auto-Leichtlauföl im Motorrad mit Nasskupplung?", a: ["Zu dickflüssig", "Reibwert-Zusätze lassen die Kupplung rutschen", "Es verdampft", "Es ist zu teuer"], c: 1, e: "Friction Modifier in Pkw-Ölen machen die Kupplung rutschig. Deshalb JASO MA/MA2." },
+);
 let qi = 0, score = 0;
 function shuffleQuiz() { for (let i = quiz.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [quiz[i], quiz[j]] = [quiz[j], quiz[i]]; } }
 function renderQuiz() {
@@ -383,7 +424,7 @@ function renderQuiz() {
     $("quizScore").textContent = `Bestwert: ${best}/${quiz.length}`;
     $("quizQ").textContent = `Du hast ${score} von ${quiz.length} Fragen richtig.`;
     $("quizOptions").innerHTML = "";
-    $("quizExplain").textContent = score >= 8 ? "Stark – du bist bereit für die Werkstatt! 🔧" : "Schau dir die Kapitel nochmal an und versuch es erneut.";
+    $("quizExplain").textContent = score >= quiz.length * 0.8 ? "Stark – du bist bereit für die Werkstatt! 🔧" : "Schau dir die Kapitel nochmal an und versuch es erneut.";
     $("quizNext").textContent = "Nochmal"; $("quizNext").hidden = false;
     return;
   }
@@ -413,5 +454,146 @@ $("quizNext").addEventListener("click", () => {
 });
 shuffleQuiz();
 renderQuiz();
+
+/* ---------- Zündung ---------- */
+function updateIgnition() {
+  const s = num("zHub"), l = num("zPleuel");
+  const mm = pistonDrop(num("zDeg"), s, l);
+  const deg = angleAtDrop(num("zMm"), s, l);
+  $("zDegToMm").textContent = isFinite(mm) ? fmt(mm, 2) + " mm" : "–";
+  $("zMmToDeg").textContent = isFinite(deg) ? fmt(deg, 1) + "°" : "–";
+}
+bindInputs(["zHub", "zPleuel", "zDeg", "zMm"], updateIgnition);
+
+/* ---------- Auspuff ---------- */
+function updatePipe() {
+  const vs = Math.sqrt(1.4 * 287 * (num("aTemp") + 273.15));
+  const len = (vs * num("aDur")) / (12 * num("aRpm")) * 1000;
+  $("aVs").textContent = fmt(vs, 0) + " m/s";
+  $("aLen").textContent = fmt(len, 0) + " mm";
+}
+bindInputs(["aDur", "aRpm", "aTemp"], updatePipe);
+
+/* ---------- Fahrwerk ---------- */
+const sagTargets = { street: [30, 35, "Straße"], race: [25, 30, "Rennstrecke"], off: [33, 38, "Offroad"] };
+function updateSag() {
+  const travel = num("sTravel"), l1 = num("sL1"), l2 = num("sL2"), l3 = num("sL3");
+  const st = l1 - l2, rd = l1 - l3;
+  const stP = (st / travel) * 100, rdP = (rd / travel) * 100;
+  $("sStatic").textContent = `${fmt(st, 0)} mm · ${fmt(stP, 0)} %`;
+  $("sRider").textContent = `${fmt(rd, 0)} mm · ${fmt(rdP, 0)} %`;
+  const [lo, hi, name] = sagTargets[$("sUse").value];
+  let msg = `Ziel ${name}: Fahrer-Sag ${lo}–${hi} % (${fmt(travel * lo / 100, 0)}–${fmt(travel * hi / 100, 0)} mm). `;
+  if (!isFinite(rdP)) msg = "";
+  else if (rdP < lo) msg += "Zu wenig Sag → Federvorspannung reduzieren.";
+  else if (rdP > hi) msg += "Zu viel Sag → Federvorspannung erhöhen.";
+  else msg += "✔ Passt.";
+  if (isFinite(stP) && rdP >= lo && rdP <= hi) {
+    if (stP < 5) msg += " Statischer Sag sehr klein → Feder eher zu weich.";
+    else if (stP > 20) msg += " Statischer Sag groß → Feder eher zu hart.";
+  }
+  $("sHint").textContent = msg;
+}
+bindInputs(["sTravel", "sL1", "sL2", "sL3", "sUse"], updateSag);
+$("sUse").addEventListener("change", updateSag);
+
+const dampTips = {
+  bouncy: ["Zugstufe zu offen", "Zugstufe 2 Klicks zudrehen (mehr Dämpfung)"],
+  harsh: ["Druckstufe zu hart oder Vorspannung zu hoch", "Druckstufe 2 Klicks öffnen; Sag kontrollieren"],
+  bottom: ["Druckstufe zu weich oder Feder zu weich", "Druckstufe 2 Klicks zudrehen; bei Gabel ggf. Ölstand um 5–10 mm erhöhen"],
+  dive: ["Gabel-Druckstufe zu weich / Federn zu weich", "Druckstufe zudrehen, Vorspannung erhöhen, ggf. progressivere Federn"],
+  pack: ["Zugstufe zu stark – Federbein kommt nicht rechtzeitig zurück", "Zugstufe 2 Klicks öffnen"],
+  vague: ["Gabel zu weich oder Zugstufe zu offen, evtl. Reifendruck", "Reifendruck prüfen, dann Zugstufe vorne 1–2 Klicks zu"],
+};
+$("dSymptom").addEventListener("change", (e) => {
+  const t = dampTips[e.target.value], box = $("dResult");
+  if (!t) { box.className = "result-box muted"; box.innerHTML = "Wähle ein Symptom. Immer nur <strong>eine</strong> Einstellung und max. 2 Klicks pro Testfahrt ändern!"; return; }
+  box.className = "result-box";
+  box.innerHTML = `<strong>Ursache:</strong> ${t[0]}<br><strong>Probier:</strong> ${t[1]}`;
+});
+
+/* ---------- Elektrik ---------- */
+const socTables = {
+  pb: [[11.8, 0], [12.0, 25], [12.2, 50], [12.4, 75], [12.7, 100]],
+  li: [[12.8, 0], [13.0, 20], [13.2, 50], [13.3, 75], [13.4, 100]],
+};
+function updateBattery() {
+  const v = num("eVolt"), t = socTables[$("eType").value];
+  let soc;
+  if (v <= t[0][0]) soc = 0;
+  else if (v >= t[t.length - 1][0]) soc = 100;
+  else for (let i = 1; i < t.length; i++) if (v <= t[i][0]) {
+    const [v0, s0] = t[i - 1], [v1, s1] = t[i];
+    soc = s0 + ((v - v0) / (v1 - v0)) * (s1 - s0); break;
+  }
+  if (!isFinite(soc)) { $("eSoc").textContent = "–"; return; }
+  $("eSoc").textContent = Math.round(soc) + " %";
+  $("eSocBar").style.width = soc + "%";
+  $("eHint").textContent = soc >= 75 ? "Gut geladen." : soc >= 50 ? "Nachladen empfohlen." :
+    $("eType").value === "pb" ? "Tiefentladen droht (Sulfatierung) – sofort laden, ggf. Batterie testen lassen." :
+    "Lithium-Batterie fast leer – nur mit Lithium-tauglichem Ladegerät laden!";
+}
+bindInputs(["eVolt"], updateBattery);
+$("eType").addEventListener("change", updateBattery);
+
+/* ---------- Wartungsplaner ---------- */
+const planItems = [
+  { id: "oel", name: "Motoröl", km: 6000, months: 12 },
+  { id: "filter", name: "Ölfilter", km: 12000, months: 24 },
+  { id: "kerze", name: "Zündkerze", km: 12000 },
+  { id: "luft", name: "Luftfilter", km: 12000 },
+  { id: "ventil", name: "Ventilspiel (4T)", km: 24000 },
+  { id: "kette", name: "Kette reinigen & schmieren", km: 600 },
+  { id: "bremsfl", name: "Bremsflüssigkeit", months: 24 },
+  { id: "kuehl", name: "Kühlflüssigkeit", months: 36 },
+  { id: "gabel", name: "Gabelöl", km: 20000, months: 24 },
+  { id: "reifen", name: "Reifen (Alter prüfen)", months: 72 },
+];
+const planState = store.get("mw-plan", {});
+function monthsSince(dateStr) {
+  const d = new Date(dateStr);
+  if (isNaN(d)) return NaN;
+  const n = new Date();
+  return (n.getFullYear() - d.getFullYear()) * 12 + (n.getMonth() - d.getMonth()) + (n.getDate() - d.getDate()) / 30;
+}
+function renderPlan() {
+  $("wKm").value = planState.km ?? $("wKm").value;
+  $("planBody").innerHTML = planItems.map((it) => {
+    const st = planState[it.id] || {};
+    const interval = [it.km ? `${it.km.toLocaleString("de-AT")} km` : "", it.months ? `${it.months} Mon.` : ""].filter(Boolean).join(" / ");
+    return `<tr data-id="${it.id}">
+      <td>${it.name}</td><td>${interval}</td>
+      <td class="plan-inputs">${it.km ? `<input type="number" placeholder="km" data-f="km" value="${st.km ?? ""}">` : ""}${it.months ? `<input type="date" data-f="date" value="${st.date ?? ""}">` : ""}</td>
+      <td class="status"></td></tr>`;
+  }).join("");
+  updatePlan();
+}
+function updatePlan() {
+  const nowKm = num("wKm");
+  [...$("planBody").rows].forEach((row) => {
+    const it = planItems.find((x) => x.id === row.dataset.id), st = planState[it.id] || {};
+    const fractions = [];
+    if (it.km && st.km !== undefined && st.km !== "") fractions.push((nowKm - st.km) / it.km);
+    if (it.months && st.date) fractions.push(monthsSince(st.date) / it.months);
+    const cell = row.querySelector(".status");
+    if (!fractions.length) { cell.innerHTML = `<span class="pill">Noch nicht erfasst</span>`; return; }
+    const f = Math.max(...fractions.filter(isFinite));
+    let rest = [];
+    if (it.km && st.km !== undefined && st.km !== "") rest.push(`${Math.round(+st.km + it.km - nowKm).toLocaleString("de-AT")} km`);
+    if (it.months && st.date) rest.push(`${Math.round(it.months - monthsSince(st.date))} Mon.`);
+    cell.innerHTML = f >= 1 ? `<span class="pill bad">Fällig!</span>` :
+      f >= 0.85 ? `<span class="pill warn">Bald · noch ${rest.join(" / ")}</span>` :
+      `<span class="pill ok">OK · noch ${rest.join(" / ")}</span>`;
+  });
+}
+$("wKm").addEventListener("input", () => { planState.km = num("wKm"); store.set("mw-plan", planState); updatePlan(); });
+$("planBody").addEventListener("input", (e) => {
+  const id = e.target.closest("tr").dataset.id;
+  planState[id] = planState[id] || {};
+  planState[id][e.target.dataset.f] = e.target.dataset.f === "km" ? (e.target.value === "" ? "" : +e.target.value) : e.target.value;
+  store.set("mw-plan", planState);
+  updatePlan();
+});
+renderPlan();
 
 route();
