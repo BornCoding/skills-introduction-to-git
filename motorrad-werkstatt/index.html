@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Motorrad Werkstatt</title>
+  <meta name="description" content="Praktisch lernen rund ums Motorrad: Zylinder porten, Vergaser abstimmen, Rechner, Schritt-für-Schritt-Anleitungen und Quiz.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#start">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 2a1 1 0 0 1 1 1v1.07a8 8 0 0 1 3.9 1.62l.76-.76a1 1 0 1 1 1.41 1.41l-.76.76A8 8 0 0 1 19.93 11H21a1 1 0 1 1 0 2h-1.07a8 8 0 0 1-1.62 3.9l.76.76a1 1 0 1 1-1.41 1.41l-.76-.76A8 8 0 0 1 13 19.93V21a1 1 0 1 1-2 0v-1.07a8 8 0 0 1-3.9-1.62l-.76.76a1 1 0 1 1-1.41-1.41l.76-.76A8 8 0 0 1 4.07 13H3a1 1 0 1 1 0-2h1.07a8 8 0 0 1 1.62-3.9l-.76-.76a1 1 0 0 1 1.41-1.41l.76.76A8 8 0 0 1 11 4.07V3a1 1 0 0 1 1-1Zm0 6a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/></svg>
+      <span>Motorrad&nbsp;Werkstatt</span>
+    </a>
+    <button class="menu-btn" aria-label="Menü öffnen" aria-expanded="false">☰</button>
+    <nav class="nav">
+      <a href="#start">Start</a>
+      <a href="#porten">Zylinder porten</a>
+      <a href="#vergaser">Vergaser</a>
+      <a href="#zuendung">Zündung &amp; Auspuff</a>
+      <a href="#fahrwerk">Fahrwerk</a>
+      <a href="#elektrik">Elektrik</a>
+      <a href="#rechner">Rechner</a>
+      <a href="#anleitungen">Anleitungen</a>
+      <a href="#wartung">Wartung</a>
+      <a href="#diagnose">Diagnose</a>
+      <a href="#quiz">Quiz</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= START ================= -->
+    <section id="start" class="view">
+      <div class="hero">
+        <p class="eyebrow">Schrauben lernen – Schritt für Schritt</p>
+        <h1>Verstehen, rechnen, selber machen.</h1>
+        <p class="lead">Interaktive Lernwerkstatt für Zweitakt- und Viertakt-Motorräder: Steuerzeiten berechnen, Vergaser abstimmen, Zündkerzenbilder lesen und Wartung Schritt für Schritt abhaken.</p>
+        <div class="progress-card">
+          <div><strong id="totalProgressLabel">0 %</strong> deiner Anleitungen erledigt</div>
+          <div class="bar"><span id="totalProgressBar"></span></div>
+        </div>
+      </div>
+
+      <div class="grid cards">
+        <a class="card link-card" href="#porten"><span class="tag">2T · Tuning</span><h3>Zylinder porten</h3><p>Steuerzeiten, Kanalhöhen und Portmap mit live Kolben-Simulation.</p></a>
+        <a class="card link-card" href="#vergaser"><span class="tag">2T/4T</span><h3>Vergaser abstimmen</h3><p>Welches Bauteil wirkt bei welcher Gasstellung? Plus Höhen- und Temperaturkorrektur.</p></a>
+        <a class="card link-card" href="#rechner"><span class="tag">Werkzeug</span><h3>Rechner</h3><p>Verdichtung, Hubraum, Übersetzung, Mischung, Kolbengeschwindigkeit.</p></a>
+        <a class="card link-card" href="#anleitungen"><span class="tag">Praxis</span><h3>Anleitungen</h3><p>Ventilspiel, Kette, Bremsflüssigkeit, Vergaser reinigen – mit Checklisten.</p></a>
+        <a class="card link-card" href="#diagnose"><span class="tag">Fehlersuche</span><h3>Diagnose</h3><p>Zündkerzenbild lesen und Symptome systematisch eingrenzen.</p></a>
+        <a class="card link-card" href="#zuendung"><span class="tag">2T/4T</span><h3>Zündung &amp; Auspuff</h3><p>Zündzeitpunkt in mm ↔ Grad, Wärmewert, Resonanzauspuff-Länge berechnen.</p></a>
+        <a class="card link-card" href="#fahrwerk"><span class="tag">Fahrwerk</span><h3>Fahrwerk abstimmen</h3><p>Negativfederweg (Sag) berechnen, Dämpfung nach Symptomen einstellen.</p></a>
+        <a class="card link-card" href="#elektrik"><span class="tag">Elektrik</span><h3>Elektrik messen</h3><p>Batterie, Lichtmaschine, Laderegler und Zündspule mit dem Multimeter prüfen.</p></a>
+        <a class="card link-card" href="#wartung"><span class="tag">Planer</span><h3>Wartung &amp; Drehmomente</h3><p>Wartungsplaner nach km/Datum, Drehmoment-Tabelle, Ölsorten.</p></a>
+        <a class="card link-card" href="#quiz"><span class="tag">Wissen</span><h3>Quiz</h3><p>Teste dich – von Grundlagen bis Feinabstimmung.</p></a>
+      </div>
+
+      <div class="callout warn">
+        <strong>Sicherheit zuerst:</strong> Arbeiten an Bremsen, Fahrwerk und Motor erfordern Sorgfalt und passendes Werkzeug. Halte dich an die Drehmomente und Werte aus dem Werkstatthandbuch deines Modells. Leistungssteigernde Umbauten können die Betriebserlaubnis/Typisierung erlöschen lassen – im Straßenverkehr nur legal mit Eintragung.
+      </div>
+    </section>
+
+    <!-- ================= PORTEN ================= -->
+    <section id="porten" class="view" hidden>
+      <h2>Zylinder porten (Zweitakt)</h2>
+      <p class="lead">Beim Porten werden Auslass-, Überström- und Einlasskanäle in Höhe, Breite und Form verändert. Die <em>Kanalhöhe</em> bestimmt die <em>Steuerzeit</em> – und damit, in welchem Drehzahlbereich der Motor Leistung macht.</p>
+
+      <div class="grid two">
+        <div class="card">
+          <h3>Steuerzeiten-Rechner</h3>
+          <p class="muted">Abstand gemessen von der Zylinderoberkante (Dichtfläche) bis zur Kanaloberkante. Kolben steht im OT bündig, sonst Überstand angeben.</p>
+          <div class="form">
+            <label>Hub (mm)<input type="number" id="pHub" value="54.5" step="0.1"></label>
+            <label>Pleuellänge (mm)<input type="number" id="pPleuel" value="110" step="0.5"></label>
+            <label>Kolben unter Oberkante im OT (mm)<input type="number" id="pDeck" value="0" step="0.05"></label>
+            <label>Auslass: Oberkante bis Kanal (mm)<input type="number" id="pAus" value="28.5" step="0.1"></label>
+            <label>Überströmer: Oberkante bis Kanal (mm)<input type="number" id="pUeb" value="42.5" step="0.1"></label>
+          </div>
+          <div class="results">
+            <div class="result"><span>Auslass-Steuerzeit</span><strong id="rAus">–</strong></div>
+            <div class="result"><span>Überström-Steuerzeit</span><strong id="rUeb">–</strong></div>
+            <div class="result"><span>Vorauslass (Blowdown)</span><strong id="rVor">–</strong></div>
+          </div>
+          <p id="pCharakter" class="hint"></p>
+        </div>
+
+        <div class="card">
+          <h3>Kolben-Simulation</h3>
+          <canvas id="engineCanvas" width="360" height="380" aria-label="Animation Kolben und Kanäle"></canvas>
+          <div class="sim-controls">
+            <button class="btn" id="simToggle">Pause</button>
+            <label class="inline">Kurbelwinkel <input type="range" id="simAngle" min="0" max="359" value="0"></label>
+            <span id="simAngleLabel" class="mono">0°</span>
+          </div>
+          <div class="legend"><span class="l-aus">Auslass</span><span class="l-ueb">Überströmer</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Richtwerte Steuerzeiten</h3>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th>Charakter</th><th>Auslass</th><th>Überströmer</th><th>Vorauslass</th><th>Typisch</th></tr></thead>
+          <tbody>
+            <tr><td>Touring / Drehmoment</td><td>170–180°</td><td>118–122°</td><td>25–29°</td><td>Mofa, Enduro serienmäßig</td></tr>
+            <tr><td>Sport / Straße</td><td>185–192°</td><td>125–128°</td><td>29–32°</td><td>125er-Sportler</td></tr>
+            <tr><td>Rennen / hohe Drehzahl</td><td>195–205°</td><td>128–134°</td><td>32–36°</td><td>Rennmotoren mit Resorohr</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="muted">Werte sind grobe Orientierung. Entscheidend ist das Zusammenspiel mit Auspuff (Resonanz), Vergaser, Verdichtung und Zündkurve.</p>
+      </div>
+
+      <div class="card">
+        <h3>Ablauf in der Praxis</h3>
+        <ol class="steps">
+          <li><strong>Ist-Zustand messen:</strong> Steuerzeiten mit Gradscheibe und Messuhr bestimmen, Kanalhöhen und -breiten dokumentieren (Portmap: Zylinderlauffläche mit Papier/Folie abnehmen).</li>
+          <li><strong>Ziel festlegen:</strong> Welcher Drehzahlbereich? Passt der Auspuff dazu? Lieber in kleinen Schritten (0,3–0,5 mm) arbeiten.</li>
+          <li><strong>Anreißen:</strong> Neue Kanalkante mit Anreißfarbe und Höhenreißer markieren. Kanal symmetrisch halten.</li>
+          <li><strong>Fräsen:</strong> Mit Geradschleifer und Hartmetallfräser, dann Schleifrollen. Lauffläche (Nikasil!) nicht beschädigen – Kanten nur mit feinem Werkzeug anfasen.</li>
+          <li><strong>Kanten anfasen:</strong> Alle Kanalkanten leicht brechen (ca. 0,5 mm × 45°), sonst hängen die Kolbenringe ein.</li>
+          <li><strong>Auslassbreite prüfen:</strong> Max. ca. 70 % der Bohrung (mit Steg auch mehr), sonst droht Ringbruch.</li>
+          <li><strong>Reinigen &amp; nachmessen:</strong> Späne restlos entfernen, Steuerzeiten erneut messen, Quetschkante prüfen.</li>
+          <li><strong>Abstimmen:</strong> Vergaser neu bedüsen, Zündkerzenbild prüfen, vorsichtig einfahren.</li>
+        </ol>
+        <div class="callout">Werkzeug: Gradscheibe, Messuhr mit Halter, Messschieber, Geradschleifer, Hartmetallfräser, Schleifrollen, Anreißfarbe, Schutzbrille, Atemschutz.</div>
+      </div>
+
+      <div class="grid two">
+        <div class="card">
+          <h3>Einlass-Steuerung</h3>
+          <div class="table-wrap">
+          <table>
+            <thead><tr><th>Bauart</th><th>Steuerzeit</th><th>Merkmal</th></tr></thead>
+            <tbody>
+              <tr><td>Kolbengesteuert</td><td>symmetrisch, 130–200°</td><td>Einfach; Einlass öffnet/schließt gleich weit um OT</td></tr>
+              <tr><td>Membran (Reed)</td><td>selbstregelnd</td><td>Öffnet nach Druck – breites Band; Membranen auf Risse und Spalt prüfen</td></tr>
+              <tr><td>Drehschieber</td><td>asymmetrisch, z. B. 135° v. OT bis 75° n. OT</td><td>Frei wählbar, sehr drehfreudig; Scheibe nach Gradscheibe einstellen</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p class="muted">Drehschieber: früheres Öffnen = mehr Leistung oben, späteres Schließen = mehr Spitzenleistung, weniger Durchzug.</p>
+        </div>
+        <div class="card">
+          <h3>Quetschkante &amp; Brennraum</h3>
+          <p>Die Quetschkante drückt im OT Gemisch zur Kerze → schnellere Verbrennung, weniger Klopfen.</p>
+          <div class="table-wrap">
+          <table>
+            <thead><tr><th>Hubraum</th><th>Quetschspalt (Richtwert)</th></tr></thead>
+            <tbody>
+              <tr><td>50 cm³</td><td>0,5–0,7 mm</td></tr>
+              <tr><td>80–125 cm³</td><td>0,8–1,1 mm</td></tr>
+              <tr><td>250 cm³</td><td>1,1–1,4 mm</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p class="muted">Messen mit Lötzinn (1,5 mm) links und rechts in Bolzenrichtung, Motor von Hand durchdrehen, dünnste Stelle messen. Zu kleiner Spalt = Kolben schlägt an!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ZÜNDUNG & AUSPUFF ================= -->
+    <section id="zuendung" class="view" hidden>
+      <h2>Zündung &amp; Auspuff</h2>
+      <div class="grid two">
+        <div class="card">
+          <h3>Zündzeitpunkt: Grad ↔ mm</h3>
+          <p class="muted">Viele Handbücher geben den Zündzeitpunkt in mm vor OT an, Stroboskop-Markierungen aber in Grad.</p>
+          <div class="form">
+            <label>Hub (mm)<input type="number" id="zHub" value="54.5" step="0.1"></label>
+            <label>Pleuellänge (mm)<input type="number" id="zPleuel" value="110" step="0.5"></label>
+            <label>Grad vor OT<input type="number" id="zDeg" value="18" step="0.5"></label>
+            <label>mm vor OT<input type="number" id="zMm" value="1.8" step="0.05"></label>
+          </div>
+          <div class="results">
+            <div class="result"><span>Grad → mm</span><strong id="zDegToMm">–</strong></div>
+            <div class="result"><span>mm → Grad</span><strong id="zMmToDeg">–</strong></div>
+          </div>
+          <p class="muted">Früher zünden = mehr Leistung unten, aber Klopf- und Hitzegefahr. Später = kühler, Leistung oben.</p>
+        </div>
+        <div class="card">
+          <h3>Wärmewert der Zündkerze</h3>
+          <p>Der Wärmewert sagt, wie gut die Kerze Wärme ableitet. Eine <strong>kalte</strong> Kerze leitet schnell ab (für hochbelastete Motoren), eine <strong>heiße</strong> bleibt wärmer und brennt sich bei Kurzstrecken frei.</p>
+          <div class="table-wrap">
+          <table>
+            <thead><tr><th>Hersteller</th><th>Kälter</th><th>Beispiel</th></tr></thead>
+            <tbody>
+              <tr><td>NGK</td><td>höhere Zahl</td><td>B8ES ist kälter als B7ES</td></tr>
+              <tr><td>Denso</td><td>höhere Zahl</td><td>W27ES ist kälter als W24ES</td></tr>
+              <tr><td>Bosch</td><td>niedrigere Zahl</td><td>W5AC ist kälter als W7AC</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p class="muted">Faustregel: Nach Tuning (mehr Leistung) eine Stufe kälter. Kerze verrußt im Alltag → eine Stufe heißer.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Resonanzauspuff (Zweitakt)</h3>
+        <p>Der Auspuff schickt eine Druckwelle zurück zum Auslass und drückt Frischgas, das in den Auspuff entwischt ist, in den Zylinder zurück. Das funktioniert nur in einem bestimmten Drehzahlbereich – die <strong>Resonanzlänge</strong> legt ihn fest.</p>
+        <svg class="pipe" viewBox="0 0 720 168" role="img" aria-label="Aufbau Resonanzauspuff">
+          <path class="pipe-body" d="M10 65 L130 60 L330 25 L450 25 L610 66 L700 66 L700 84 L610 84 L450 125 L330 125 L130 90 L10 85 Z"/>
+          <g class="pipe-labels">
+            <text x="60" y="52">Krümmer</text><text x="215" y="22">Diffusor</text>
+            <text x="360" y="18">Mittelteil</text><text x="500" y="22">Gegenkonus</text><text x="630" y="58">Endrohr</text>
+          </g>
+          <line class="pipe-dim" x1="10" y1="160" x2="530" y2="160"/>
+          <text class="pipe-dimtext" x="140" y="152">Resonanzlänge (Auslass bis Mitte Gegenkonus)</text>
+        </svg>
+        <div class="form">
+          <label>Auslass-Steuerzeit (°)<input type="number" id="aDur" value="190"></label>
+          <label>Resonanzdrehzahl (U/min)<input type="number" id="aRpm" value="11000"></label>
+          <label>Abgastemperatur (°C)<input type="number" id="aTemp" value="450"></label>
+        </div>
+        <div class="results">
+          <div class="result"><span>Schallgeschwindigkeit</span><strong id="aVs">–</strong></div>
+          <div class="result"><span>Resonanzlänge</span><strong id="aLen">–</strong></div>
+        </div>
+        <p class="muted">Rechnung: Welle läuft hin und zurück, während der Auslass offen ist → L = a · Steuerzeit / (12 · n). Kürzerer Auspuff = Resonanz bei höherer Drehzahl. Grobe Näherung – echte Auspuffe werden auf dem Prüfstand feinabgestimmt.</p>
+      </div>
+    </section>
+
+    <!-- ================= FAHRWERK ================= -->
+    <section id="fahrwerk" class="view" hidden>
+      <h2>Fahrwerk abstimmen</h2>
+      <div class="grid two">
+        <div class="card">
+          <h3>Negativfederweg (Sag)</h3>
+          <p class="muted">Messen zwischen Achse und einem festen Punkt darüber. Für Gabel und Federbein getrennt.</p>
+          <div class="form">
+            <label>Federweg gesamt (mm)<input type="number" id="sTravel" value="130"></label>
+            <label>L1 ganz ausgefedert (mm)<input type="number" id="sL1" value="600"></label>
+            <label>L2 nur Eigengewicht (mm)<input type="number" id="sL2" value="585"></label>
+            <label>L3 mit Fahrer (mm)<input type="number" id="sL3" value="560"></label>
+            <label>Einsatz
+              <select id="sUse"><option value="street">Straße</option><option value="race">Rennstrecke</option><option value="off">Offroad</option></select>
+            </label>
+          </div>
+          <div class="results">
+            <div class="result"><span>Statischer Sag</span><strong id="sStatic">–</strong></div>
+            <div class="result"><span>Fahrer-Sag</span><strong id="sRider">–</strong></div>
+          </div>
+          <p id="sHint" class="hint"></p>
+        </div>
+        <div class="card">
+          <h3>Dämpfung nach Symptom</h3>
+          <div class="form">
+            <label>Was spürst du?
+              <select id="dSymptom">
+                <option value="">– bitte wählen –</option>
+                <option value="bouncy">Heck schaukelt nach Bodenwellen nach</option>
+                <option value="harsh">Hart, jede Kante schlägt durch in den Lenker</option>
+                <option value="bottom">Schlägt bei großen Stößen durch</option>
+                <option value="dive">Gabel taucht beim Bremsen stark ein</option>
+                <option value="pack">Wird auf Wellen immer tiefer („Pumpen“)</option>
+                <option value="vague">Vorderrad fühlt sich schwammig an</option>
+              </select>
+            </label>
+          </div>
+          <div id="dResult" class="result-box muted">Wähle ein Symptom. Immer nur <strong>eine</strong> Einstellung und max. 2 Klicks pro Testfahrt ändern!</div>
+        </div>
+      </div>
+      <div class="callout"><strong>Zugstufe</strong> bremst das Ausfedern, <strong>Druckstufe</strong> das Einfedern. Grundeinstellung: Schraube ganz hinein (zu), dann Klicks laut Handbuch zurück zählen.</div>
+    </section>
+
+    <!-- ================= ELEKTRIK ================= -->
+    <section id="elektrik" class="view" hidden>
+      <h2>Elektrik prüfen</h2>
+      <div class="grid two">
+        <div class="card">
+          <h3>Batterie-Zustand</h3>
+          <p class="muted">Ruhespannung messen, frühestens 2 h nach Fahrt oder Laden, Zündung aus.</p>
+          <div class="form">
+            <label>Gemessene Spannung (V)<input type="number" id="eVolt" value="12.5" step="0.05"></label>
+            <label>Typ
+              <select id="eType"><option value="pb">Blei / AGM / Gel</option><option value="li">Lithium (LiFePO4)</option></select>
+            </label>
+          </div>
+          <div class="results">
+            <div class="result"><span>Ladezustand ca.</span><strong id="eSoc">–</strong></div>
+          </div>
+          <div class="bar"><span id="eSocBar"></span></div>
+          <p id="eHint" class="hint"></p>
+        </div>
+        <div class="card">
+          <h3>Multimeter-Sollwerte (Richtwerte)</h3>
+          <div class="table-wrap">
+          <table>
+            <thead><tr><th>Messung</th><th>Bereich</th><th>Sollwert</th></tr></thead>
+            <tbody>
+              <tr><td>Ladespannung bei ~5000 U/min</td><td>V DC</td><td>13,5–14,7 V</td></tr>
+              <tr><td>Lichtmaschine Phase–Phase</td><td>V AC</td><td>≈ 15–20 V je 1000 U/min, alle Phasen gleich</td></tr>
+              <tr><td>Stator-Wicklung Phase–Phase</td><td>Ω</td><td>0,1–1 Ω, alle gleich</td></tr>
+              <tr><td>Stator Phase–Masse</td><td>Ω</td><td>unendlich (kein Durchgang)</td></tr>
+              <tr><td>Zündspule primär</td><td>Ω</td><td>2–5 Ω</td></tr>
+              <tr><td>Zündspule sekundär (ohne Stecker)</td><td>kΩ</td><td>5–15 kΩ</td></tr>
+              <tr><td>Kerzenstecker (entstört)</td><td>kΩ</td><td>≈ 5 kΩ</td></tr>
+              <tr><td>Ruhestrom (Zündung aus)</td><td>mA</td><td>&lt; 1 mA (mit Uhr/Alarm bis ca. 5 mA)</td></tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Schaltpläne lesen – die Grundlagen</h3>
+        <ul>
+          <li><strong>Farbcodes:</strong> Meist zwei Farben, z. B. „R/W“ = rot mit weißem Streifen. Grün oder Schwarz ist oft Masse (Hersteller prüfen!).</li>
+          <li><strong>Stromlaufweg verfolgen:</strong> Von der Batterie (+) über Sicherung und Schalter zum Verbraucher, zurück zur Masse.</li>
+          <li><strong>Spannungsfall-Messung:</strong> Multimeter parallel zu einem Kabel/Schalter bei eingeschaltetem Verbraucher – mehr als 0,3 V deutet auf schlechte Kontakte.</li>
+          <li><strong>Steckverbinder</strong> sind die häufigste Fehlerquelle: Korrosion reinigen, Kontaktspray verwenden.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= WARTUNG ================= -->
+    <section id="wartung" class="view" hidden>
+      <h2>Wartung</h2>
+      <div class="card">
+        <h3>Wartungsplaner</h3>
+        <p class="muted">Trage den aktuellen Kilometerstand und den Stand bzw. das Datum der letzten Durchführung ein. Intervalle anpassbar – wird im Browser gespeichert.</p>
+        <div class="form narrow">
+          <label>Aktueller km-Stand<input type="number" id="wKm" value="12000"></label>
+        </div>
+        <div class="table-wrap">
+          <table class="plan">
+            <thead><tr><th>Arbeit</th><th>Intervall</th><th>Zuletzt</th><th>Status</th></tr></thead>
+            <tbody id="planBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="grid two">
+        <div class="card">
+          <h3>Drehmomente Normschrauben</h3>
+          <p class="muted">Leicht geölt, Reibwert µ ≈ 0,12. Herstellerangaben haben Vorrang – besonders bei Alu-Gewinden!</p>
+          <div class="table-wrap">
+          <table>
+            <thead><tr><th>Gewinde</th><th>8.8</th><th>10.9</th><th>12.9</th></tr></thead>
+            <tbody>
+              <tr><td>M5</td><td>6 Nm</td><td>8,5 Nm</td><td>10 Nm</td></tr>
+              <tr><td>M6</td><td>10 Nm</td><td>14 Nm</td><td>17 Nm</td></tr>
+              <tr><td>M8</td><td>25 Nm</td><td>35 Nm</td><td>41 Nm</td></tr>
+              <tr><td>M10</td><td>49 Nm</td><td>69 Nm</td><td>83 Nm</td></tr>
+              <tr><td>M12</td><td>85 Nm</td><td>120 Nm</td><td>145 Nm</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <h4>Typische Motorrad-Werte</h4>
+          <ul class="compact">
+            <li>Zündkerze M10: 10–12 Nm · M12: 15–20 Nm · M14: 20–28 Nm</li>
+            <li>Ölablassschraube: 15–30 Nm (je nach Gewinde – Handbuch!)</li>
+            <li>Bremssattel: 25–45 Nm · Bremsscheibe: 20–30 Nm (+ Schraubensicherung)</li>
+            <li>Ventildeckel: 8–12 Nm</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Öle &amp; Schmierung</h3>
+          <div class="table-wrap">
+          <table>
+            <thead><tr><th>Wofür</th><th>Was beachten</th></tr></thead>
+            <tbody>
+              <tr><td>4T-Motoröl</td><td>JASO MA/MA2 bei Nasskupplung – keine Auto-Leichtlauföle (Kupplung rutscht)!</td></tr>
+              <tr><td>2T-Öl (Mischung)</td><td>JASO FD (bzw. FC), teilsynthetisch oder vollsynthetisch</td></tr>
+              <tr><td>2T-Getriebe</td><td>Getriebeöl lt. Handbuch, oft SAE 10W-40 oder 80W</td></tr>
+              <tr><td>Gabelöl</td><td>SAE 5–15W; dicker = mehr Dämpfung</td></tr>
+              <tr><td>Bremsflüssigkeit</td><td>DOT 4 / 5.1 (glykolbasiert) – <strong>nie</strong> mit DOT 5 (Silikon) mischen</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p class="muted"><strong>SAE 10W-40:</strong> Die Zahl vor dem W gilt für die Kälte, die zweite für Betriebstemperatur. Höher = dickflüssiger.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VERGASER ================= -->
+    <section id="vergaser" class="view" hidden>
+      <h2>Vergaser verstehen &amp; einstellen</h2>
+      <p class="lead">Ein Rundschieber-Vergaser hat für jeden Gasbereich ein eigenes System. Wer weiß, welches gerade arbeitet, findet Fehler in Minuten statt Stunden.</p>
+
+      <div class="card">
+        <h3>Welches Bauteil wirkt wann?</h3>
+        <label class="inline wide">Gasgriff-Stellung: <strong id="throttleLabel">0 %</strong>
+          <input type="range" id="throttle" min="0" max="100" value="10">
+        </label>
+        <div class="carb-bands" id="carbBands">
+          <div data-from="0" data-to="25">Leerlaufsystem<br><small>Leerlaufdüse, Gemisch-/Luftschraube</small></div>
+          <div data-from="10" data-to="40">Schieberausschnitt<br><small>Cutaway</small></div>
+          <div data-from="20" data-to="80">Düsennadel<br><small>Clip-Position, Konus</small></div>
+          <div data-from="20" data-to="75">Nadeldüse<br><small>Durchmesser</small></div>
+          <div data-from="60" data-to="100">Hauptdüse<br><small>Vollgas</small></div>
+        </div>
+        <div id="throttleAdvice" class="hint"></div>
+      </div>
+
+      <div class="grid two">
+        <div class="card">
+          <h3>Symptom-Helfer</h3>
+          <div class="form">
+            <label>Was passiert?
+              <select id="carbSymptom">
+                <option value="">– bitte wählen –</option>
+                <option value="idle_hang">Drehzahl bleibt im Leerlauf hängen / sinkt langsam</option>
+                <option value="idle_die">Geht im Leerlauf aus</option>
+                <option value="bog">„Loch“ beim Gasaufziehen aus dem Leerlauf</option>
+                <option value="mid_4stroke">Viertakten / Stottern im Teillast-Bereich (2T)</option>
+                <option value="mid_ping">Klingeln, heiß, zieht schlecht im Teillast</option>
+                <option value="top_breakup">Bei Vollgas stottert und will nicht hochdrehen</option>
+                <option value="top_flat">Vollgas: dreht frei, aber wenig Leistung, Kerze weiß</option>
+                <option value="cold">Springt kalt schlecht an</option>
+              </select>
+            </label>
+          </div>
+          <div id="carbResult" class="result-box muted">Wähle ein Symptom, um mögliche Ursachen und Maßnahmen zu sehen.</div>
+        </div>
+
+        <div class="card">
+          <h3>Hauptdüse: Höhe &amp; Temperatur</h3>
+          <p class="muted">Richtwert über die Luftdichte. Immer mit Kerzenbild gegenprüfen.</p>
+          <div class="form">
+            <label>Aktuelle Hauptdüse<input type="number" id="jBase" value="120"></label>
+            <label>Abgestimmt bei Höhe (m)<input type="number" id="jAlt0" value="200"></label>
+            <label>… und Temperatur (°C)<input type="number" id="jT0" value="20"></label>
+            <label>Neue Höhe (m)<input type="number" id="jAlt1" value="1500"></label>
+            <label>Neue Temperatur (°C)<input type="number" id="jT1" value="10"></label>
+          </div>
+          <div class="results">
+            <div class="result"><span>Luftdichte-Änderung</span><strong id="jDens">–</strong></div>
+            <div class="result"><span>Empfohlene Hauptdüse</span><strong id="jNew">–</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Grundeinstellung Schritt für Schritt</h3>
+        <ol class="steps">
+          <li>Motor warm fahren (ca. 10 min). Luftfilter sauber, Zündung in Ordnung, keine Falschluft (Ansaugstutzen prüfen!).</li>
+          <li><strong>Gemisch-/Luftschraube:</strong> ganz hineindrehen (leicht!), dann auf Grundeinstellung – meist 1,5 Umdrehungen.</li>
+          <li>Leerlauf mit Anschlagschraube leicht erhöht einstellen.</li>
+          <li>Schraube in ¼-Umdrehungen verdrehen bis zur höchsten, rundesten Drehzahl. Leerlauf wieder senken, wiederholen.</li>
+          <li>Liegt das Optimum unter ½ oder über 3 Umdrehungen → Leerlaufdüse eine Nummer wechseln.</li>
+          <li><strong>Hauptdüse:</strong> Vollgasfahrt, bei Vollgas Zündung aus und auskuppeln („Plug Chop“), Kerze ansehen. Von zu fett nach mager herantasten – niemals umgekehrt.</li>
+          <li><strong>Nadel:</strong> Teillast (¼–¾) über Clip-Position abstimmen. Clip höher = Nadel tiefer = magerer.</li>
+        </ol>
+        <div class="callout"><strong>Merksatz:</strong> Luftschraube (vor dem Schieber, luftseitig) raus = magerer. Gemischschraube (hinter dem Schieber, motorseitig) raus = fetter.</div>
+      </div>
+    </section>
+
+    <!-- ================= RECHNER ================= -->
+    <section id="rechner" class="view" hidden>
+      <h2>Rechner</h2>
+      <div class="grid two">
+        <div class="card">
+          <h3>Hubraum &amp; Verdichtung</h3>
+          <div class="form">
+            <label>Bohrung (mm)<input type="number" id="cBohr" value="54" step="0.01"></label>
+            <label>Hub (mm)<input type="number" id="cHub" value="54.5" step="0.1"></label>
+            <label>Brennraumvolumen (cm³)<input type="number" id="cBrenn" value="10.5" step="0.1"></label>
+            <label>Auslass ab Oberkante (mm, nur 2T)<input type="number" id="cAus" value="28.5" step="0.1"></label>
+            <label>Kopf abdrehen um (mm)<input type="number" id="cCut" value="0" step="0.05"></label>
+          </div>
+          <div class="results">
+            <div class="result"><span>Hubraum</span><strong id="cHubraum">–</strong></div>
+            <div class="result"><span>Geometrische Verdichtung</span><strong id="cGeo">–</strong></div>
+            <div class="result"><span>Effektive Verdichtung (2T)</span><strong id="cEff">–</strong></div>
+            <div class="result"><span>Nach Abdrehen (geom.)</span><strong id="cCutRes">–</strong></div>
+          </div>
+          <p class="muted">Brennraum auslitern: Kerze rein, Kolben auf OT, mit Bürette Öl bis Gewindeunterkante einfüllen.</p>
+        </div>
+
+        <div class="card">
+          <h3>Übersetzung &amp; Geschwindigkeit</h3>
+          <div class="form">
+            <label>Ritzel (Zähne)<input type="number" id="gR" value="14"></label>
+            <label>Kettenrad (Zähne)<input type="number" id="gK" value="48"></label>
+            <label>Primärübersetzung<input type="number" id="gP" value="3.0" step="0.01"></label>
+            <label>Gangübersetzung (höchster Gang)<input type="number" id="gG" value="0.9" step="0.01"></label>
+            <label>Reifenumfang (mm)<input type="number" id="gU" value="1880"></label>
+            <label>Drehzahl (U/min)<input type="number" id="gN" value="10000"></label>
+          </div>
+          <div class="results">
+            <div class="result"><span>Sekundärübersetzung</span><strong id="gSek">–</strong></div>
+            <div class="result"><span>Geschwindigkeit</span><strong id="gV">–</strong></div>
+          </div>
+          <p class="muted">Faustregel: 1 Zahn am Ritzel ≈ 3–4 Zähne am Kettenrad.</p>
+        </div>
+
+        <div class="card">
+          <h3>Zweitakt-Mischung</h3>
+          <div class="form">
+            <label>Benzinmenge (Liter)<input type="number" id="mL" value="5" step="0.5"></label>
+            <label>Mischungsverhältnis 1 :<input type="number" id="mR" value="50"></label>
+          </div>
+          <div class="results">
+            <div class="result"><span>Benötigtes Öl</span><strong id="mOil">–</strong></div>
+          </div>
+          <p class="muted">Erst Öl in den Kanister, dann Benzin – so vermischt es sich am besten.</p>
+        </div>
+
+        <div class="card">
+          <h3>Kolbengeschwindigkeit</h3>
+          <div class="form">
+            <label>Hub (mm)<input type="number" id="kHub" value="54.5" step="0.1"></label>
+            <label>Drehzahl (U/min)<input type="number" id="kN" value="11000"></label>
+          </div>
+          <div class="results">
+            <div class="result"><span>Mittlere Kolbengeschw.</span><strong id="kV">–</strong></div>
+          </div>
+          <p id="kHint" class="hint"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ANLEITUNGEN ================= -->
+    <section id="anleitungen" class="view" hidden>
+      <h2>Praxis-Anleitungen</h2>
+      <p class="lead">Hake jeden Schritt ab – dein Fortschritt wird im Browser gespeichert.</p>
+      <div id="guides" class="guides"></div>
+    </section>
+
+    <!-- ================= DIAGNOSE ================= -->
+    <section id="diagnose" class="view" hidden>
+      <h2>Diagnose</h2>
+      <div class="card">
+        <h3>Zündkerzenbild lesen</h3>
+        <p class="muted">Tipp: Nur aussagekräftig nach einer Fahrt im untersuchten Lastbereich und anschließendem sofortigen Abstellen.</p>
+        <div class="plug-grid" id="plugGrid"></div>
+      </div>
+      <div class="card">
+        <h3>Springt nicht an? Systematisch prüfen</h3>
+        <div id="startTree" class="tree"></div>
+      </div>
+    </section>
+
+    <!-- ================= QUIZ ================= -->
+    <section id="quiz" class="view" hidden>
+      <h2>Quiz</h2>
+      <div class="card quiz-card">
+        <div class="quiz-head"><span id="quizCount"></span><span id="quizScore"></span></div>
+        <h3 id="quizQ"></h3>
+        <div id="quizOptions" class="quiz-options"></div>
+        <p id="quizExplain" class="hint"></p>
+        <button class="btn" id="quizNext" hidden>Weiter</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Lernprojekt · Alle Werte sind Richtwerte – Herstellerangaben haben Vorrang.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
